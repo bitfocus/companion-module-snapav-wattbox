@@ -1,6 +1,3 @@
-/* eslint-disable no-case-declarations */
-const { InstanceStatus } = require('@companion-module/base')
-
 const Buffer = require('buffer').Buffer
 
 module.exports = {
