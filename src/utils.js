@@ -1,6 +1,3 @@
-/* eslint-disable no-case-declarations */
-const { InstanceStatus } = require('@companion-module/base')
-
 const Buffer = require('buffer').Buffer
 
 module.exports = {
@@ -28,11 +25,11 @@ module.exports = {
 
 	controlOutlet: function (outlet, command) {
 		let self = this
-	
+
 		self.log('debug', 'Control Outlet: ' + outlet + ' Command: ' + command)
-	
+
 		const isModel800vps = self.config.model === '800vps'
-	
+
 		// If 'All' selected and model is 800vps, loop through each real outlet
 		if (outlet === '0' && isModel800vps) {
 			for (let choice of self.outletChoices) {
@@ -42,7 +39,7 @@ module.exports = {
 			}
 			return
 		}
-	
+
 		if (self.config.protocol === 'telnet') {
 			if (command === '1') {
 				command = 'ON'
@@ -52,7 +49,7 @@ module.exports = {
 			self.addTelnetCommand(`!OutletSet=${outlet},${command}`)
 		} else {
 			let path = ''
-	
+
 			if (isModel800vps) {
 				if (command === '1') {
 					path = `/outlet/on?o=${outlet}`
@@ -65,11 +62,11 @@ module.exports = {
 			} else {
 				path = `/control.cgi?outlet=${outlet}&command=${command}`
 			}
-	
+
 			if (self.config.verbose) {
 				self.log('debug', 'Control Outlet Path: ' + path)
 			}
-	
+
 			if (path !== '') {
 				self.sendHTTPCommand(path)
 			}

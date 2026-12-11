@@ -114,24 +114,27 @@ module.exports = {
 				case '?Hostname':
 					self.DEVICE_DATA.deviceInfo.hostName = params[1]
 					break
-				case '?OutletStatus':
+				case '?OutletStatus': {
 					let outletArray = params[1].split(',')
 					for (let i = 0; i < self.DEVICE_DATA.outletInfo.length; i++) {
 						self.DEVICE_DATA.outletInfo[i].state = parseInt(outletArray[i])
 					}
 					break
-				case '~OutletStatus':
+				}
+				case '~OutletStatus': {
 					let outlet = params[1].split(',')
 					let outletNum = parseInt(outlet[0])
 					let outletState = parseInt(outlet[1])
 					self.DEVICE_DATA.outletInfo[outletNum].state = outletState
 					break
-				case '?OutletName':
+				}
+				case '?OutletName': {
 					let nameArray = params[1].split(',')
 					for (let i = 0; i < self.DEVICE_DATA.outletInfo.length; i++) {
 						self.DEVICE_DATA.outletInfo[i].name = nameArray[i].replace('{', '').replace('}', '')
 					}
 					break
+				}
 				case '?AutoReboot':
 					self.DEVICE_DATA.deviceInfo.autoReboot = params[1]
 					break

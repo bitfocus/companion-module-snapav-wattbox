@@ -47,12 +47,13 @@ function parseWattboxHtml(html) {
 			}
 		})
 	} catch (error) {
-	} finally {
-		console.log('Parsed Wattbox HTML:', outlets)
-		return {
-			deviceInfo,
-			outletInfo: outlets,
-		}
+		console.log('Failed to parse Wattbox HTML:', error)
+	}
+
+	console.log('Parsed Wattbox HTML:', outlets)
+	return {
+		deviceInfo,
+		outletInfo: outlets,
 	}
 }
 

@@ -34,7 +34,7 @@ module.exports = {
 			{
 				variableId: 'wattage',
 				name: 'Wattage',
-			}
+			},
 		)
 
 		let model = this.MODELS.find((model) => model.id === this.config.model)
